@@ -9,6 +9,8 @@ describe('form-testing', () => {
     frm.get('inss')!.setValue('78.05.20-101.02');
 
     const birthDate = frm.get('birthDate')!.value;
-    expect(birthDate).toBe('1978-4-20');
+    expect(birthDate?.getFullYear()).toBe(1978);
+    expect(birthDate?.getMonth()).toBe(4);
+    expect(birthDate?.getDate()).toBe(20);
   });
 });
