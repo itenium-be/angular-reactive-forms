@@ -7,9 +7,11 @@ import { Language } from './LanguageService';
   template: `
     <select class="form-select" [(ngModel)]="value">
       <option value="">Language</option>
-      <option *ngFor="let lang of Languages" [value]="lang">{{ lang }}</option>
+      @for (lang of Languages; track lang) {
+        <option [value]="lang">{{ lang }}</option>
+      }
     </select>
-  `,
+    `,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
