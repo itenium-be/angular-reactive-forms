@@ -40,3 +40,12 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Playwright
+/test-results
+/playwright-report
+/playwright/.cache
+
+# This project uses npm (package-lock.json); don't commit bun's lockfile
+bun.lock
+bun.lockb

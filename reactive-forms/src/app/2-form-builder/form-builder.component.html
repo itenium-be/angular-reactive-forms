@@ -10,7 +10,7 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
       <h2>Person Informations</h2>
 
       @if (frm.invalid && frm.dirty) {
-        <div class="alert alert-danger">
+        <div class="alert alert-danger" data-testid="invalid-alert">
           The form is in status '{{ frm.status }}' and cannot be submitted.
           <!-- Statusses: 'VALID' | 'INVALID' | 'PENDING' | 'DISABLED' -->
           <ul>
@@ -27,7 +27,7 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
     <div class="col-6">
       <div class="form-group">
         <label>Name</label>
-        <input type="text" class="form-control" formControlName="name">
+        <input type="text" class="form-control" formControlName="name" data-testid="name">
       </div>
     </div>
 
@@ -47,13 +47,13 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
     <div class="col-6">
       <div class="form-group">
         <label>INSS <small>(ex: 78.05.20-101.02)</small></label>
-        <input type="text" class="form-control" formControlName="inss">
+        <input type="text" class="form-control" formControlName="inss" data-testid="inss">
       </div>
     </div>
     <div class="col-6">
       <div class="form-group">
         <label>Birth Date</label>
-        <input type="text" class="form-control" formControlName="birthDate">
+        <input type="text" class="form-control" formControlName="birthDate" data-testid="birthDate">
       </div>
     </div>
 
@@ -117,7 +117,7 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
     <div class="col-12">
       <hr>
         <div class="form-check">
-          <input class="form-check-input" type="checkbox" formControlName="eula">
+          <input class="form-check-input" type="checkbox" formControlName="eula" data-testid="eula">
           <label class="form-check-label">Accept EULA</label>
         </div>
       </div>
@@ -125,11 +125,11 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
 
       <div class="col-12">
         <button type="button" class="btn btn-secondary" (click)="frm.reset()">Reset</button>
-        <button type="submit" class="btn btn-success" [disabled]="frm.invalid">Submit</button>
+        <button type="submit" class="btn btn-success" [disabled]="frm.invalid" data-testid="submit">Submit</button>
       </div>
 
       <div class="col-12">
-        <pre>JSON:
+        <pre data-testid="json">JSON:
         {{ frm.value | json }}</pre>
       </div>
     </div>
