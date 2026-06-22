@@ -1,16 +1,19 @@
 Angular: Reactive Forms
 =======================
 
-Node: v22.1.0
+Node: **v24.15+** (or v26) — Angular 22's CLI hard-requires it.
+
+This project uses **bun**. The Angular CLI must run on Node (bun's runtime
+reports node 24.3.0 and fails the version gate), so use `bun run …`, which
+delegates to Node via the shebang — never `bunx ng …`.
 
 ```ps1
 cd reactive-forms
-npm install
-npm start
+bun install
+bun run start    # ng serve
 
-# Run the tests
-cd reactive-forms
-npm test
+bun run test     # ng test  (NOT `bun test` — that runs bun's own test runner)
+bun run e2e      # Playwright end-to-end tests
 ```
 
 ## New Features

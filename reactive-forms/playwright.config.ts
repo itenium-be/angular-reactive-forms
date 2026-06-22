@@ -1,9 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Angular 22 requires Node >=24.15; the dev server is launched with an
-// explicit PATH so it doesn't fall back to an older default Node.
-const NODE_BIN = `${process.env.HOME}/.nvm/versions/node/v24.17.0/bin`;
-
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -18,7 +14,10 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: `bash -c 'export PATH=${NODE_BIN}:$PATH && npx ng serve --port 4200'`,
+    // Run the Angular CLI via its own binary (Node shebang), inheriting the
+    // ambient Node — which must be >=24.15 for Angular 22. Do NOT route this
+    // through `bunx`: bun's runtime reports node 24.3.0 and fails that gate.
+    command: './node_modules/.bin/ng serve --port 4200',
     url: 'http://localhost:4200',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
