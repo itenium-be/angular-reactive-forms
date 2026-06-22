@@ -25,43 +25,4 @@ export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
 }
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    NavbarComponent,
-    PageNotFoundComponent,
-    HomeComponent,
-    TemplateComponent,
-    BasicComponent,
-    FormBuilderComponent,
-    FormArrayEasyComponent,
-    FormArrayComplexComponent,
-    FormTestingComponent,
-    LanguageSelectComponent,
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient],
-      },
-    }),
 
-    // Template-Driven Forms
-    FormsModule,
-
-    // Reactive Forms
-    ReactiveFormsModule,
-  ],
-  bootstrap: [AppComponent],
-  providers: [
-    PersonService,
-    StockService,
-    LanguageService,
-    provideHttpClient(withXhr(), withInterceptorsFromDi())
-  ]
-})
-export class AppModule {}

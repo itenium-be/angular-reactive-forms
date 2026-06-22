@@ -1,4 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { JsonPipe } from '@angular/common';
 
 type Hero = {
   name: string;
@@ -8,10 +10,10 @@ type Hero = {
 
 
 @Component({
-  selector: 'app-template',
-  templateUrl: './template.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-template',
+    templateUrl: './template.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [FormsModule, JsonPipe]
 })
 export class TemplateComponent {
   model: Hero = { name: '', alterEgo: '', power: '' };

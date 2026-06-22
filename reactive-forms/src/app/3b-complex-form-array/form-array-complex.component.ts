@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Colors, ColorsType } from './stock.service';
+import { JsonPipe } from '@angular/common';
 
 type ItemType = {
   amount: FormControl<number | null>;
@@ -8,10 +9,10 @@ type ItemType = {
 }
 
 @Component({
-  selector: 'app-form-array',
-  templateUrl: './form-array-complex.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-form-array',
+    templateUrl: './form-array-complex.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [FormsModule, ReactiveFormsModule, JsonPipe]
 })
 export class FormArrayComplexComponent {
   Colors = Colors;

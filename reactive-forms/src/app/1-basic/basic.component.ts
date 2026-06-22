@@ -1,7 +1,8 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, filter, map, Observable, Subscription } from 'rxjs';
 import validateInss from './validate-insz';
+import { AsyncPipe, JsonPipe } from '@angular/common';
 
 
 type Basic = {
@@ -12,10 +13,10 @@ type Basic = {
 
 
 @Component({
-  selector: 'app-basic',
-  templateUrl: './basic.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-basic',
+    templateUrl: './basic.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [FormsModule, ReactiveFormsModule, AsyncPipe, JsonPipe]
 })
 export class BasicComponent implements OnInit, OnDestroy {
   search = new FormControl<string>('');

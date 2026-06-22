@@ -1,17 +1,18 @@
 import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { getFormValidationErrors, ValidationResult } from '../../models/helpers';
 import { Countries } from '../../models/data';
 import { createForm, PersonInfo } from './form-factory';
+import { JsonPipe } from '@angular/common';
 
 
 @Component({
-  selector: 'app-form-testing',
-  templateUrl: './form-testing.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-form-testing',
+    templateUrl: './form-testing.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [FormsModule, ReactiveFormsModule, JsonPipe]
 })
 export class FormTestingComponent implements OnDestroy {
   Countries = Countries;

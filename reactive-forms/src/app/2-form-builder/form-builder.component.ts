@@ -1,17 +1,18 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { map, Subscription } from 'rxjs';
 import { getFormValidationErrors, ValidationResult } from '../../models/helpers';
 import { Countries } from '../../models/data';
 import { isValidInss } from './InssValidator';
+import { JsonPipe } from '@angular/common';
 
 // ATTN: Do the exercises in the 4-FormTesting component, not in this one!
 
 @Component({
-  selector: 'app-form-builder',
-  templateUrl: './form-builder.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-form-builder',
+    templateUrl: './form-builder.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [FormsModule, ReactiveFormsModule, JsonPipe]
 })
 export class FormBuilderComponent implements OnInit, OnDestroy {
   Countries = Countries;

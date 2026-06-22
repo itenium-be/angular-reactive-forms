@@ -1,10 +1,10 @@
 import { Component, forwardRef, ChangeDetectionStrategy } from '@angular/core';
-import { ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { Language } from './LanguageService';
 
 @Component({
-  selector: 'app-language-select',
-  template: `
+    selector: 'app-language-select',
+    template: `
     <select class="form-select" [(ngModel)]="value">
       <option value="">Language</option>
       @for (lang of Languages; track lang) {
@@ -12,15 +12,15 @@ import { Language } from './LanguageService';
       }
     </select>
     `,
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => LanguageSelectComponent),
-      multi: true,
-    },
-  ],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => LanguageSelectComponent),
+            multi: true,
+        },
+    ],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [FormsModule]
 })
 export class LanguageSelectComponent implements ControlValueAccessor {
   Languages = Object.values(Language);

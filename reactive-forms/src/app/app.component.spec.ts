@@ -17,16 +17,14 @@ class TranslateServiceStub {
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule
-      ],
-      declarations: [
+    imports: [
+        RouterTestingModule,
         AppComponent
-      ],
-      providers: [
-        {provide: TranslateService, useClass: TranslateServiceStub}
-      ]
-    }).compileComponents();
+    ],
+    providers: [
+        { provide: TranslateService, useClass: TranslateServiceStub }
+    ]
+}).compileComponents();
   });
 
   it('should create the app', () => {
