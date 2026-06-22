@@ -1,8 +1,8 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { getFormValidationErrors, ValidationResult } from 'src/models/helpers';
+import { getFormValidationErrors, ValidationResult } from '../../models/helpers';
 import { Countries } from '../../models/data';
 import { createForm, PersonInfo } from './form-factory';
 
@@ -10,6 +10,7 @@ import { createForm, PersonInfo } from './form-factory';
 @Component({
   selector: 'app-form-testing',
   templateUrl: './form-testing.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FormTestingComponent implements OnDestroy {

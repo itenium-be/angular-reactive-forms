@@ -1,7 +1,7 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { map, Subscription } from 'rxjs';
-import { getFormValidationErrors, ValidationResult } from 'src/models/helpers';
+import { getFormValidationErrors, ValidationResult } from '../../models/helpers';
 import { Countries } from '../../models/data';
 import { isValidInss } from './InssValidator';
 
@@ -10,6 +10,7 @@ import { isValidInss } from './InssValidator';
 @Component({
   selector: 'app-form-builder',
   templateUrl: './form-builder.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FormBuilderComponent implements OnInit, OnDestroy {

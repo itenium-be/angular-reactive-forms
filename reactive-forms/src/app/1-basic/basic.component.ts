@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, filter, map, Observable, Subscription } from 'rxjs';
 import validateInss from './validate-insz';
@@ -14,6 +14,7 @@ type Basic = {
 @Component({
   selector: 'app-basic',
   templateUrl: './basic.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class BasicComponent implements OnInit, OnDestroy {

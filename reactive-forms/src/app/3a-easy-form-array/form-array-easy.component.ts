@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Colors } from '../3b-complex-form-array/stock.service';
 
 @Component({
   selector: 'app-form-array-easy',
   templateUrl: './form-array-easy.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FormArrayEasyComponent {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   template: `
@@ -14,6 +14,7 @@ import { Component } from '@angular/core';
       <li>5-ControlValueAccessor: See LanguageSelect</li>
     </ul>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class HomeComponent {}
