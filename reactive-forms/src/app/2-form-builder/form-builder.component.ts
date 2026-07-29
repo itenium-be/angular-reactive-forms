@@ -4,6 +4,7 @@ import { map, Subscription } from 'rxjs';
 import { getFormValidationErrors, ValidationResult } from '../../models/helpers';
 import { Countries } from '../../models/data';
 import { isValidInss } from './InssValidator';
+import validateInss from '../1-basic/validate-insz';
 import { JsonPipe } from '@angular/common';
 
 // ATTN: Do the exercises in the 4-FormTesting component, not in this one!
@@ -63,6 +64,11 @@ export class FormBuilderComponent implements OnInit, OnDestroy {
       .get('inss')!
       .valueChanges.pipe(map(inss => (inss ?? '').trim().replace(/-|\./g, '')))
       .subscribe((inss: string) => {
+        if (!validateInss(inss)) {
+          this.frm.get('birthDate')?.setValue(null);
+          return;
+        }
+
         const year = 1900 + parseInt(inss.substring(0, 2), 10);
         const month = inss.substring(2, 4);
         const day = inss.substring(4, 6);

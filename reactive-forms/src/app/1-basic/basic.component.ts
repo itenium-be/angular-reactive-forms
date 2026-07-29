@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { debounceTime, distinctUntilChanged, filter, map, Observable, Subscription } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, Observable, Subscription } from 'rxjs';
 import validateInss from './validate-insz';
 import { AsyncPipe, JsonPipe } from '@angular/common';
 
@@ -50,11 +50,13 @@ export class BasicComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.sub = this.frm
       .get('inss')!
-      .valueChanges.pipe(
-        map(inss => (inss ?? '').trim().replace(/-|\./g, '')),
-        filter(validateInss),
-      )
+      .valueChanges.pipe(map(inss => (inss ?? '').trim().replace(/-|\./g, '')))
       .subscribe((inss: string) => {
+        if (!validateInss(inss)) {
+          this.frm.get('birthDate')?.setValue(null);
+          return;
+        }
+
         const year = 1900 + parseInt(inss.substring(0, 2), 10);
         const month = inss.substring(2, 4);
         const day = inss.substring(4, 6);

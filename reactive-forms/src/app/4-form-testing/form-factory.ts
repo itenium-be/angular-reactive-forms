@@ -1,6 +1,7 @@
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { map, Subscription } from 'rxjs';
 import { isValidInss } from '../2-form-builder/InssValidator';
+import validateInss from '../1-basic/validate-insz';
 import { CountryType } from '../../models/data';
 
 export type FormContext = {
@@ -59,6 +60,11 @@ export function createForm(context: FormContext, _userId: string | 'new-user'): 
     .get('inss')!
     .valueChanges.pipe(map(inss => (inss ?? '').trim().replace(/-|\./g, '')))
     .subscribe(inss => {
+      if (!validateInss(inss)) {
+        frm.get('birthDate')?.setValue(null);
+        return;
+      }
+
       const year = 1900 + parseInt(inss.substring(0, 2), 10);
       const month = parseInt(inss.substring(2, 4), 10);
       const day = parseInt(inss.substring(4, 6), 10);

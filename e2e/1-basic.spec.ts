@@ -126,13 +126,22 @@ test.describe('FormGroup', () => {
     await expect(t(page, 'birthDate')).toHaveValue('');
   });
 
-  test('keeps the last derived birth date when the INSS turns invalid', async ({ page }) => {
+  test('clears the derived birth date when the INSS turns invalid', async ({ page }) => {
     await t(page, 'inss').fill(VALID_INSS);
     await expect(t(page, 'birthDate')).toHaveValue('1978-05-20');
 
     await t(page, 'inss').fill('123');
 
+    await expect(t(page, 'birthDate')).toHaveValue('');
+  });
+
+  test('clears the derived birth date when the INSS is emptied', async ({ page }) => {
+    await t(page, 'inss').fill(VALID_INSS);
     await expect(t(page, 'birthDate')).toHaveValue('1978-05-20');
+
+    await t(page, 'inss').fill('');
+
+    await expect(t(page, 'birthDate')).toHaveValue('');
   });
 
   test('keeps the derived birth date out of the value dump', async ({ page }) => {

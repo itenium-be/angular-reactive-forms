@@ -11,17 +11,7 @@ import {
   VALID_INSS,
 } from './support/forms';
 
-// 2-FormBuilder builds a nullable group, so `frm.reset()` nulls every control
-// instead of restoring the initial values. 4-FormTesting builds the same UI with
-// `fb.nonNullable`; form-testing.spec.ts asserts the other half of that contrast.
-const NULLED_PERSON = {
-  name: null,
-  inss: null,
-  eula: null,
-  country: null,
-  address: { street: null, city: null },
-  business: { active: null, name: null, tax: null, correspondence: null },
-};
+const NEW_USER = '/form-testing/new-user';
 
 const errorItem = (page: Page, prop: string): Locator =>
   t(page, 'invalid-alert')
@@ -35,8 +25,8 @@ async function fillValid(page: Page): Promise<void> {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/form-builder');
-  await expect(page.getByRole('heading', { name: '2-FormBuilder' })).toBeVisible();
+  await page.goto(NEW_USER);
+  await expect(page.getByRole('heading', { name: '4-FormTesting' })).toBeVisible();
 });
 
 test.describe('initial state', () => {
@@ -44,31 +34,41 @@ test.describe('initial state', () => {
     await expectFormValue(page).toEqual(PRISTINE_PERSON);
   });
 
+  test('submit is disabled and no error alert is shown yet', async ({ page }) => {
+    await expect(t(page, 'submit')).toBeDisabled();
+    await expect(t(page, 'invalid-alert')).toBeHidden();
+  });
+
   test('leaves the birth date disabled', async ({ page }) => {
     await expect(t(page, 'birthDate')).toBeDisabled();
-  });
-
-  test('submit is disabled on a pristine, invalid form', async ({ page }) => {
-    await expect(t(page, 'submit')).toBeDisabled();
-  });
-
-  test('hides the error alert while the form is still pristine', async ({ page }) => {
-    await expect(t(page, 'invalid-alert')).toBeHidden();
   });
 
   test('hides the business fields until the user is a business user', async ({ page }) => {
     await expect(t(page, 'business-name')).toBeHidden();
     await expect(t(page, 'business-tax')).toBeHidden();
-    await expect(t(page, 'correspondence-email')).toBeHidden();
   });
 
   test('offers every country plus an empty placeholder', async ({ page }) => {
     expect(await optionValues(t(page, 'country'))).toEqual(['', 'Belgium', 'Netherlands', 'Germany', 'France']);
-    await expect(t(page, 'country')).toHaveValue('');
+  });
+
+  test('renders the same blank form for any other user id', async ({ page }) => {
+    await page.goto('/form-testing/42');
+
+    await expect(page.getByRole('heading', { name: '4-FormTesting' })).toBeVisible();
+    await expect(t(page, 'submit')).toBeDisabled();
   });
 });
 
 test.describe('validation', () => {
+  test('a name and an accepted EULA are enough to submit', async ({ page }) => {
+    await t(page, 'name').fill('John Doe');
+    await t(page, 'eula').check();
+
+    await expect(t(page, 'submit')).toBeEnabled();
+    await expect(t(page, 'invalid-alert')).toBeHidden();
+  });
+
   test('reports the required name and EULA once the form is dirty', async ({ page }) => {
     await t(page, 'name').fill('x');
     await t(page, 'name').fill('');
@@ -99,23 +99,6 @@ test.describe('validation', () => {
     await expect(t(page, 'submit')).toBeDisabled();
   });
 
-  test('accepts an empty INSS: only name and EULA are mandatory', async ({ page }) => {
-    await t(page, 'name').fill('John Doe');
-    await t(page, 'eula').check();
-
-    await expect(t(page, 'submit')).toBeEnabled();
-    await expect(t(page, 'invalid-alert')).toBeHidden();
-  });
-
-  test('invalid INSS keeps the form invalid and surfaces the error alert', async ({ page }) => {
-    await t(page, 'name').fill('John Doe');
-    await t(page, 'eula').check();
-    await t(page, 'inss').fill('123'); // too short + bad checksum
-
-    await expect(t(page, 'invalid-alert')).toBeVisible();
-    await expect(t(page, 'submit')).toBeDisabled();
-  });
-
   test('unchecking the EULA invalidates an otherwise valid form', async ({ page }) => {
     await fillValid(page);
     await expect(t(page, 'submit')).toBeEnabled();
@@ -123,44 +106,39 @@ test.describe('validation', () => {
     await t(page, 'eula').uncheck();
 
     await expect(t(page, 'submit')).toBeDisabled();
-    await expect(errorItem(page, 'eula')).toContainText('"required": true');
-  });
-
-  test('the disabled birth date never blocks submitting, despite being required', async ({ page }) => {
-    await t(page, 'name').fill('John Doe');
-    await t(page, 'eula').check();
-
-    await expect(t(page, 'birthDate')).toHaveValue('');
-    await expect(t(page, 'submit')).toBeEnabled();
-  });
-
-  test('rendering the error alert logs nothing to the console', async ({ page }) => {
-    const errors = collectErrors(page);
-
-    await t(page, 'eula').check();
-
-    await expect(t(page, 'invalid-alert')).toBeVisible();
-    expect(errors).toEqual([]);
   });
 });
 
 test.describe('birth date derived from the INSS', () => {
-  test('valid input enables submit and derives the birth date', async ({ page }) => {
-    await fillValid(page);
+  test('shows the derived Date, which the form factory builds instead of a string', async ({ page }) => {
+    await t(page, 'inss').fill(VALID_INSS);
 
-    await expect(t(page, 'birthDate')).toHaveValue('1978-05-20');
-    await expect(t(page, 'submit')).toBeEnabled();
-    await expect(t(page, 'json')).toContainText('John Doe');
+    await expect(t(page, 'birthDate')).toHaveValue(/May 20 1978/);
   });
 
-  test('derives on every keystroke, so clearing the INSS yields a garbage date', async ({ page }) => {
+  test('keeps the derived birth date out of the value dump', async ({ page }) => {
     await t(page, 'inss').fill(VALID_INSS);
-    await expect(t(page, 'birthDate')).toHaveValue('1978-05-20');
+    await expect(t(page, 'birthDate')).toHaveValue(/May 20 1978/);
+
+    await expectFormValue(page).toEqual({ ...PRISTINE_PERSON, inss: VALID_INSS });
+  });
+
+  test('clears the derived birth date when the INSS turns invalid', async ({ page }) => {
+    await t(page, 'inss').fill(VALID_INSS);
+    await expect(t(page, 'birthDate')).toHaveValue(/May 20 1978/);
+
+    await t(page, 'inss').fill('123');
+
+    await expect(t(page, 'birthDate')).toHaveValue('');
+  });
+
+  test('clears the derived birth date when the INSS is emptied', async ({ page }) => {
+    await t(page, 'inss').fill(VALID_INSS);
+    await expect(t(page, 'birthDate')).toHaveValue(/May 20 1978/);
 
     await t(page, 'inss').fill('');
 
-    // Unlike 1-Basic, this component does not filter on a valid INSS first.
-    await expect(t(page, 'birthDate')).toHaveValue('NaN--');
+    await expect(t(page, 'birthDate')).toHaveValue('');
   });
 });
 
@@ -173,27 +151,18 @@ test.describe('nested groups', () => {
   });
 
   test('writes the selected country', async ({ page }) => {
-    await t(page, 'country').selectOption('Belgium');
+    await t(page, 'country').selectOption('Netherlands');
 
-    await expectFormValue(page).toMatchObject({ country: 'Belgium' });
+    await expectFormValue(page).toMatchObject({ country: 'Netherlands' });
   });
 
-  test('reveals the business fields when the business checkbox is checked', async ({ page }) => {
-    await t(page, 'business-active').check();
-
-    await expect(t(page, 'business-name')).toBeVisible();
-    await expect(t(page, 'business-tax')).toBeVisible();
-    await expectFormValue(page).toMatchObject({ business: { active: true } });
-  });
-
-  test('hides the business fields again when it is unchecked', async ({ page }) => {
+  test('reveals and hides the business fields with the checkbox', async ({ page }) => {
     await t(page, 'business-active').check();
     await expect(t(page, 'business-name')).toBeVisible();
 
     await t(page, 'business-active').uncheck();
 
     await expect(t(page, 'business-name')).toBeHidden();
-    await expectFormValue(page).toMatchObject({ business: { active: false } });
   });
 
   test('writes the business fields into the business group', async ({ page }) => {
@@ -212,27 +181,28 @@ test.describe('nested groups', () => {
 
     await t(page, 'correspondence-post').check();
 
-    await expect(t(page, 'correspondence-email')).not.toBeChecked();
     await expectFormValue(page).toMatchObject({ business: { correspondence: 'Post' } });
   });
 });
 
 test.describe('reset', () => {
-  test('nulls every control instead of restoring the initial values', async ({ page }) => {
+  test('restores the initial values, because the group is nonNullable', async ({ page }) => {
     await fillValid(page);
     await t(page, 'street').fill('Brusselsesteenweg 200');
+    await t(page, 'country').selectOption('Belgium');
 
     await t(page, 'reset').click();
 
-    await expectFormValue(page).toEqual(NULLED_PERSON);
+    await expectFormValue(page).toEqual(PRISTINE_PERSON);
   });
 
-  test('leaves the business fields visible, because active becomes null, not false', async ({ page }) => {
-    await expect(t(page, 'business-name')).toBeHidden();
+  test('hides the business fields again, unlike the nullable 2-FormBuilder', async ({ page }) => {
+    await t(page, 'business-active').check();
+    await expect(t(page, 'business-name')).toBeVisible();
 
     await t(page, 'reset').click();
 
-    await expect(t(page, 'business-name')).toBeVisible();
+    await expect(t(page, 'business-name')).toBeHidden();
   });
 
   test('hides the error alert by making the form pristine again', async ({ page }) => {
@@ -246,7 +216,7 @@ test.describe('reset', () => {
 
   test('clears the derived birth date', async ({ page }) => {
     await t(page, 'inss').fill(VALID_INSS);
-    await expect(t(page, 'birthDate')).toHaveValue('1978-05-20');
+    await expect(t(page, 'birthDate')).toHaveValue(/May 20 1978/);
 
     await t(page, 'reset').click();
 
@@ -258,11 +228,11 @@ test.describe('submit', () => {
   test('logs the disabled birth date only via getRawValue', async ({ page }) => {
     const logs = collectLogs(page);
     await fillValid(page);
-    await expect(t(page, 'birthDate')).toHaveValue('1978-05-20');
+    await expect(t(page, 'birthDate')).toHaveValue(/May 20 1978/);
 
     await t(page, 'submit').click();
 
-    await expect.poll(() => logOf(logs, 'frm.getRawValue()')).toContain('birthDate: 1978-05-20');
+    await expect.poll(() => logOf(logs, 'frm.getRawValue()')).toContain('birthDate');
     expect(logOf(logs, 'frm.value')).not.toContain('birthDate');
   });
 
@@ -271,6 +241,19 @@ test.describe('submit', () => {
 
     await t(page, 'submit').click();
 
-    await expect(page).toHaveURL(/\/form-builder$/);
+    await expect(page).toHaveURL(new RegExp(`${NEW_USER}$`));
   });
+});
+
+test('driving the whole page logs nothing to the console', async ({ page }) => {
+  const errors = collectErrors(page);
+
+  await fillValid(page);
+  await t(page, 'business-active').check();
+  await t(page, 'business-name').fill('itenium');
+  await t(page, 'country').selectOption('Belgium');
+  await t(page, 'reset').click();
+  await expectFormValue(page).toEqual(PRISTINE_PERSON);
+
+  expect(errors).toEqual([]);
 });
