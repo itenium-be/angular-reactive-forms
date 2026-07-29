@@ -8,7 +8,7 @@ import { AsyncPipe, JsonPipe } from '@angular/common';
 type Basic = {
   name: FormControl<string>;
   inss?: FormControl<string | null>;
-  birthDate?: FormControl<Date | null>;
+  birthDate?: FormControl<string | null>;
 };
 
 
@@ -58,9 +58,9 @@ export class BasicComponent implements OnInit, OnDestroy {
       filter(validateInss),
     ).subscribe((inss: string) => {
       const year = 1900 + parseInt(inss.substring(0, 2), 10);
-      const month = parseInt(inss.substring(2, 4), 10);
-      const day = parseInt(inss.substring(4, 6), 10);
-      const birthDate = new Date(`${year}-${month}-${day}`);
+      const month = inss.substring(2, 4);
+      const day = inss.substring(4, 6);
+      const birthDate = `${year}-${month}-${day}`;
 
       this.frm.get('birthDate')?.setValue(birthDate, { emitEvent: true });
       // setValue vs patchValue(val, { onlySelf?: boolean; emitEvent?: boolean; })
