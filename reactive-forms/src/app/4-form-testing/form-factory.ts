@@ -28,7 +28,7 @@ export type PersonInfo = {
   }>;
 }
 
-export function createForm(context: FormContext, userId: string | 'new-user'): FormGroup<PersonInfo> {
+export function createForm(context: FormContext, _userId: string | 'new-user'): FormGroup<PersonInfo> {
   // Create form
   const frm: FormGroup<PersonInfo> = context.fb.nonNullable.group({
     name: ['', Validators.required],

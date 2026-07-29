@@ -4,7 +4,7 @@ import { PersonModel } from "./models";
 
 @Injectable({ providedIn: 'root' })
 export class PersonService {
-  getPerson(id: number): Observable<PersonModel> {
+  getPerson(_id: number): Observable<PersonModel> {
     return of({
       name: 'Koen Koenen',
       inss: '',
