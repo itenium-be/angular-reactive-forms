@@ -1,0 +1,7 @@
+dist
+.angular
+coverage
+node_modules
+bun.lock
+src/assets/i18n
+src/app/6-ideal
