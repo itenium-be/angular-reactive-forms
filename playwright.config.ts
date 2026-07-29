@@ -27,10 +27,11 @@ export default defineConfig({
     },
   })),
   webServer: APPS.map(app => ({
-    // Run the Angular CLI via its own binary (Node shebang), inheriting the
-    // ambient Node — which must be >=24.15 for Angular 22. Do NOT route this
-    // through `bunx`: bun's runtime reports node 24.3.0 and fails that gate.
-    command: `./node_modules/.bin/ng serve --port ${app.port}`,
+    // Invoke the CLI entry script through the ambient Node — see the README's
+    // Node version gate. Do NOT route this through `bunx`: bun's runtime reports
+    // node 24.3.0 and fails that gate. Do NOT use `node_modules/.bin/ng` either:
+    // that shim is a POSIX symlink here, so it breaks on Windows.
+    command: `node node_modules/@angular/cli/bin/ng.js serve --port ${app.port}`,
     cwd: app.name,
     url: `http://localhost:${app.port}`,
     reuseExistingServer: !process.env.CI,

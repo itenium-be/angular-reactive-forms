@@ -1,7 +1,20 @@
-Angular: Reactive Forms
-=======================
+Angular: Forms
+==============
 
 Node: **v24.18+**
+
+The Playwright suite lives in `e2e/` at the repo root and runs against
+`reactive-forms` and `signal-forms`:
+
+```ps1
+bun install
+bun run e2e:install
+bun run e2e
+bun run e2e -- --project=reactive-forms
+```
+
+## Reactive Forms
+
 
 ```ps1
 cd reactive-forms
@@ -10,15 +23,15 @@ bun run start
 bun run test
 ```
 
-The Playwright suite lives in `e2e/` at the repo root and runs against every
-app folder present (`reactive-forms`, `signal-forms`):
+## Signal Forms
 
 ```ps1
+cd signals-forms
 bun install
-bunx playwright install chromium
-bun run e2e
-bun run e2e -- --project=reactive-forms
+bun run start
+bun run test
 ```
+
 
 ## New Features
 
@@ -86,9 +99,5 @@ Create Components:
 
 ## Resources
 
-- [Official Docs: Reactive Forms](https://angular.io/guide/reactive-forms)
-- [General Cheat Sheet](https://angular.io/guide/cheatsheet)
-- [UnitTesting: Jasmine](https://itenium.be/blog/javascript/javascript-testing-jasmine-syntax/)
 - [Array.prototype for .NET Devs](https://itenium.be/blog/javascript/array-prototype/)
 - [Angular Pipes](https://itenium.be/blog/javascript/angular-pipes/)
-- [Bootstrap 5](https://getbootstrap.com/docs/5.0)

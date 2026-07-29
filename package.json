@@ -1,11 +1,12 @@
 {
   "name": "angular-forms",
   "version": "1.0.0",
-  "description": "Angular: Reactive Forms",
+  "description": "Angular: Reactive and Signal Forms",
   "scripts": {
     "start": "echo 'Do a `cd reactive-forms` first!' && exit 1",
     "test": "echo 'Do a `cd reactive-forms` first!' && exit 1",
-    "e2e": "playwright test"
+    "e2e": "node node_modules/@playwright/test/cli.js test",
+    "e2e:install": "node node_modules/@playwright/test/cli.js install chromium"
   },
   "repository": {
     "type": "git",

@@ -5,3 +5,4 @@ bun.lock
 bun.lockb
 test-results
 playwright-report
+.playwright-mcp/
