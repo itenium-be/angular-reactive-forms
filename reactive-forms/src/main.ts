@@ -1,6 +1,6 @@
 import { enableProdMode, importProvidersFrom } from '@angular/core';
 
-import { HttpLoaderFactory } from './app/app.module';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { environment } from './environments/environment';
 import { PersonService } from './models/person.service';
 import { StockService } from './app/3b-complex-form-array/stock.service';
@@ -16,23 +16,27 @@ if (environment.production) {
   enableProdMode();
 }
 
+function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http);
+}
+
 bootstrapApplication(AppComponent, {
     providers: [
-        importProvidersFrom(BrowserModule, AppRoutingModule, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient],
-            },
-        }), 
-        // Template-Driven Forms
-        FormsModule, 
-        // Reactive Forms
-        ReactiveFormsModule),
-        PersonService,
-        StockService,
-        LanguageService,
-        provideHttpClient(withXhr(), withInterceptorsFromDi())
+      importProvidersFrom(BrowserModule, AppRoutingModule, TranslateModule.forRoot({
+        loader: {
+          provide: TranslateLoader,
+          useFactory: HttpLoaderFactory,
+          deps: [HttpClient],
+        },
+      }),
+      // Template-Driven Forms
+      FormsModule,
+      // Reactive Forms
+      ReactiveFormsModule),
+      PersonService,
+      StockService,
+      LanguageService,
+      provideHttpClient(withXhr(), withInterceptorsFromDi())
     ]
 })
   .catch(err => console.error(err));
