@@ -4,7 +4,7 @@ import { test, expect, Page } from '@playwright/test';
 // Angular form internals (no formControlName selectors). This is what lets
 // the suite stay green across the Reactive Forms -> Signal Forms migration.
 
-const VALID_INSS = '78.05.20-101.02'; // checksum-valid; derives birthDate 1978-4-20
+const VALID_INSS = '78.05.20-101.02'; // checksum-valid; derives birthDate 1978-05-20
 
 const t = (page: Page, id: string) => page.getByTestId(id);
 
@@ -23,7 +23,7 @@ test('valid input enables submit and derives birth date from INSS', async ({ pag
   await t(page, 'inss').fill(VALID_INSS);
 
   // INSS drives the (disabled) birth-date field
-  await expect(t(page, 'birthDate')).toHaveValue('1978-4-20');
+  await expect(t(page, 'birthDate')).toHaveValue('1978-05-20');
   await expect(t(page, 'submit')).toBeEnabled();
   await expect(t(page, 'json')).toContainText('John Doe');
 });
