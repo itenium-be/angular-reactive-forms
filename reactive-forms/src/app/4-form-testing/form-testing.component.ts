@@ -7,12 +7,11 @@ import { Countries } from '../../models/data';
 import { createForm, PersonInfo } from './form-factory';
 import { JsonPipe } from '@angular/common';
 
-
 @Component({
-    selector: 'app-form-testing',
-    templateUrl: './form-testing.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, ReactiveFormsModule, JsonPipe]
+  selector: 'app-form-testing',
+  templateUrl: './form-testing.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FormsModule, ReactiveFormsModule, JsonPipe],
 })
 export class FormTestingComponent implements OnDestroy {
   Countries = Countries;

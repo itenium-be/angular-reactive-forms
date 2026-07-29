@@ -1,6 +1,6 @@
-import { Injectable } from "@angular/core";
-import { Observable, of } from "rxjs";
-import { PersonModel } from "./models";
+import { Injectable } from '@angular/core';
+import { Observable, of } from 'rxjs';
+import { PersonModel } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class PersonService {

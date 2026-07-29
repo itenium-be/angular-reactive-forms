@@ -6,7 +6,7 @@ import { CountryType } from '../../models/data';
 export type FormContext = {
   fb: FormBuilder;
   subs: Subscription[];
-}
+};
 
 type Correspondence = 'Email' | 'Post';
 
@@ -26,44 +26,46 @@ export type PersonInfo = {
     tax: FormControl<string>;
     correspondence: FormControl<Correspondence>;
   }>;
-}
+};
 
 export function createForm(context: FormContext, _userId: string | 'new-user'): FormGroup<PersonInfo> {
   // Create form
   const frm: FormGroup<PersonInfo> = context.fb.nonNullable.group({
     name: ['', Validators.required],
-    inss: ['', {
-      validators: [Validators.minLength(11), Validators.maxLength(15), isValidInss()],
-      updateOn: 'change'
-    }],
+    inss: [
+      '',
+      {
+        validators: [Validators.minLength(11), Validators.maxLength(15), isValidInss()],
+        updateOn: 'change',
+      },
+    ],
     eula: [false, Validators.requiredTrue],
     birthDate: new FormControl<Date | null>({ value: null, disabled: true }, Validators.required),
     country: '' as CountryType,
     address: context.fb.nonNullable.group({
       street: '',
-      city: ''
+      city: '',
     }),
     business: context.fb.nonNullable.group({
       active: false,
       name: '',
       tax: '',
-      correspondence: 'Email' as Correspondence
+      correspondence: 'Email' as Correspondence,
     }),
   });
 
-
   // Add all behavior
-  const sub = frm.get('inss')!.valueChanges.pipe(
-    map(inss => (inss ?? '').trim().replace(/-|\./g, ''))
-  )
-  .subscribe(inss => {
-    const year = 1900 + parseInt(inss.substring(0, 2), 10);
-    const month = parseInt(inss.substring(2, 4), 10);
-    const day = parseInt(inss.substring(4, 6), 10);
-    const birthDate = new Date(`${year}-${month}-${day}`);
+  const sub = frm
+    .get('inss')!
+    .valueChanges.pipe(map(inss => (inss ?? '').trim().replace(/-|\./g, '')))
+    .subscribe(inss => {
+      const year = 1900 + parseInt(inss.substring(0, 2), 10);
+      const month = parseInt(inss.substring(2, 4), 10);
+      const day = parseInt(inss.substring(4, 6), 10);
+      const birthDate = new Date(`${year}-${month}-${day}`);
 
-    frm.get('birthDate')?.setValue(birthDate, { emitEvent: true });
-  });
+      frm.get('birthDate')?.setValue(birthDate, { emitEvent: true });
+    });
 
   context.subs.push(sub);
 

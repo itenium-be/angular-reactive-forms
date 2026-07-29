@@ -6,13 +6,13 @@ import { JsonPipe } from '@angular/common';
 type ItemType = {
   amount: FormControl<number | null>;
   color: FormControl<ColorsType | null>;
-}
+};
 
 @Component({
-    selector: 'app-form-array',
-    templateUrl: './form-array-complex.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, ReactiveFormsModule, JsonPipe]
+  selector: 'app-form-array',
+  templateUrl: './form-array-complex.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FormsModule, ReactiveFormsModule, JsonPipe],
 })
 export class FormArrayComplexComponent {
   Colors = Colors;

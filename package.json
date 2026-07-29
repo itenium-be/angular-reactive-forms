@@ -6,7 +6,12 @@
     "start": "echo 'Do a `cd reactive-forms` first!' && exit 1",
     "test": "echo 'Do a `cd reactive-forms` first!' && exit 1",
     "e2e": "node node_modules/@playwright/test/cli.js test",
-    "e2e:install": "node node_modules/@playwright/test/cli.js install chromium"
+    "e2e:install": "node node_modules/@playwright/test/cli.js install chromium",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "cd reactive-forms && node node_modules/@angular/cli/bin/ng.js lint",
+    "test:unit": "cd reactive-forms && node node_modules/@angular/cli/bin/ng.js test --watch=false",
+    "prepare": "husky"
   },
   "repository": {
     "type": "git",
@@ -16,6 +21,9 @@
   "license": "MIT",
   "devDependencies": {
     "@playwright/test": "^1.61.0",
-    "@types/node": "^22.10.2"
+    "@types/node": "^22.10.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.2.0",
+    "prettier": "^3.9.6"
   }
 }

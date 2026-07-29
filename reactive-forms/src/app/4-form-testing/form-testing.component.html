@@ -6,12 +6,13 @@
       <h2>Person Informations</h2>
 
       @if (frm.invalid && frm.dirty) {
-        <div class="alert alert-danger">
+        <div class="alert alert-danger" data-testid="invalid-alert">
           The form is in status '{{ frm.status }}' and cannot be submitted.
           <ul>
             @for (err of getFormValidationErrors(); track err.prop) {
               <li>
-                <b>{{ err.prop }}</b>: {{ err.errors | json }}
+                <b>{{ err.prop }}</b
+                >: {{ err.errors | json }}
               </li>
             }
           </ul>
@@ -22,14 +23,14 @@
     <div class="col-6">
       <div class="form-group">
         <label for="name">Name</label>
-        <input id="name" type="text" class="form-control" formControlName="name">
+        <input id="name" type="text" class="form-control" formControlName="name" data-testid="name" />
       </div>
     </div>
 
     <div class="col-6">
       <div class="form-group">
         <label for="country">Country</label>
-        <select id="country" class="form-select" formControlName="country">
+        <select id="country" class="form-select" formControlName="country" data-testid="country">
           <option selected value="">Select country</option>
           @for (country of Countries; track country) {
             <option [value]="country">{{ country }}</option>
@@ -38,20 +39,18 @@
       </div>
     </div>
 
-
     <div class="col-6">
       <div class="form-group">
         <label for="inss">INSS <small>(ex: 78.05.20-101.02)</small></label>
-        <input id="inss" type="text" class="form-control" formControlName="inss">
+        <input id="inss" type="text" class="form-control" formControlName="inss" data-testid="inss" />
       </div>
     </div>
     <div class="col-6">
       <div class="form-group">
         <label for="birthDate">Birth Date</label>
-        <input id="birthDate" type="text" class="form-control" formControlName="birthDate">
+        <input id="birthDate" type="text" class="form-control" formControlName="birthDate" data-testid="birthDate" />
       </div>
     </div>
-
 
     <div class="col-12" formGroupName="address">
       <h2>Address</h2>
@@ -60,13 +59,13 @@
         <div class="col-6">
           <div class="form-group">
             <label for="street">Street</label>
-            <input id="street" type="text" class="form-control" formControlName="street">
+            <input id="street" type="text" class="form-control" formControlName="street" data-testid="street" />
           </div>
         </div>
         <div class="col-6">
           <div class="form-group">
             <label for="city">City</label>
-            <input id="city" type="text" class="form-control" formControlName="city">
+            <input id="city" type="text" class="form-control" formControlName="city" data-testid="city" />
           </div>
         </div>
       </div>
@@ -75,7 +74,13 @@
     <div class="col-12" formGroupName="business">
       <h2>Business</h2>
       <div class="form-check">
-        <input id="business-active" class="form-check-input" type="checkbox" formControlName="active">
+        <input
+          id="business-active"
+          class="form-check-input"
+          type="checkbox"
+          formControlName="active"
+          data-testid="business-active"
+        />
         <label class="form-check-label" for="business-active">Business user</label>
       </div>
 
@@ -84,23 +89,43 @@
           <div class="col-6">
             <div class="form-group">
               <label for="business-name">Company Name</label>
-              <input id="business-name" type="text" class="form-control" formControlName="name">
+              <input
+                id="business-name"
+                type="text"
+                class="form-control"
+                formControlName="name"
+                data-testid="business-name"
+              />
             </div>
           </div>
           <div class="col-6">
             <div class="form-group">
               <label for="tax">TAX</label>
-              <input id="tax" type="text" class="form-control" formControlName="tax">
+              <input id="tax" type="text" class="form-control" formControlName="tax" data-testid="business-tax" />
             </div>
           </div>
           <div class="col-12">
             <h3>Correspondence</h3>
             <div class="form-check">
-              <input id="correspondence-email" class="form-check-input" value="Email" type="radio" formControlName="correspondence">
+              <input
+                id="correspondence-email"
+                class="form-check-input"
+                value="Email"
+                type="radio"
+                formControlName="correspondence"
+                data-testid="correspondence-email"
+              />
               <label class="form-check-label" for="correspondence-email">Email</label>
             </div>
             <div class="form-check">
-              <input id="correspondence-post" class="form-check-input" value="Post" type="radio" formControlName="correspondence">
+              <input
+                id="correspondence-post"
+                class="form-check-input"
+                value="Post"
+                type="radio"
+                formControlName="correspondence"
+                data-testid="correspondence-post"
+              />
               <label class="form-check-label" for="correspondence-post">Post</label>
             </div>
           </div>
@@ -108,24 +133,23 @@
       }
     </div>
 
-
     <div class="col-12">
-      <hr>
-        <div class="form-check">
-          <input id="eula" class="form-check-input" type="checkbox" formControlName="eula">
-          <label class="form-check-label" for="eula">Accept EULA</label>
-        </div>
-      </div>
-
-
-      <div class="col-12">
-        <button type="button" class="btn btn-secondary" (click)="frm.reset()">Reset</button>
-        <button type="submit" class="btn btn-success" [disabled]="frm.invalid">Submit</button>
-      </div>
-
-      <div class="col-12">
-        <pre>JSON:
-        {{ frm.value | json }}</pre>
+      <hr />
+      <div class="form-check">
+        <input id="eula" class="form-check-input" type="checkbox" formControlName="eula" data-testid="eula" />
+        <label class="form-check-label" for="eula">Accept EULA</label>
       </div>
     </div>
-  </form>
+
+    <div class="col-12">
+      <button type="button" class="btn btn-secondary" (click)="frm.reset()" data-testid="reset">Reset</button>
+      <button type="submit" class="btn btn-success" [disabled]="frm.invalid" data-testid="submit">Submit</button>
+    </div>
+
+    <div class="col-12">
+      <pre data-testid="json">
+JSON:
+        {{ frm.value | json }}</pre>
+    </div>
+  </div>
+</form>

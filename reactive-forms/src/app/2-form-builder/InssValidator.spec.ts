@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { FormControl } from "@angular/forms";
-import { isValidInss } from "./InssValidator";
+import { FormControl } from '@angular/forms';
+import { isValidInss } from './InssValidator';
 
 describe('InssValidator', () => {
   it('validates a correct INSS', () => {
@@ -14,6 +14,6 @@ describe('InssValidator', () => {
     const input = '78.05.20-101.xx';
     const validator = isValidInss();
     const result = validator(new FormControl(input));
-    expect(result).toEqual({inss: true});
+    expect(result).toEqual({ inss: true });
   });
 });

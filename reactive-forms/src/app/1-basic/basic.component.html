@@ -5,41 +5,46 @@
   <label for="search" class="form-label">Search:</label>
   <div class="input-group">
     <span class="input-group-text"><i class="fas fa-search"></i></span>
-    <input id="search" type="text" class="form-control" placeholder="Type to search..." [formControl]="search">
+    <input
+      id="search"
+      type="text"
+      class="form-control"
+      placeholder="Type to search..."
+      [formControl]="search"
+      data-testid="search"
+    />
   </div>
-  <div class="form-text">{{ search$ | async }}</div>
+  <div class="form-text" data-testid="search-result">{{ search$ | async }}</div>
 </div>
 
-
-<hr style="margin-bottom: 30px">
-
+<hr style="margin-bottom: 30px" />
 
 <div class="col-6">
   <h2>FormGroup</h2>
   <form [formGroup]="frm" (ngSubmit)="submit()">
     <div class="form-group">
       <label for="name">Name</label>
-      <input id="name" type="text" class="form-control" formControlName="name">
+      <input id="name" type="text" class="form-control" formControlName="name" data-testid="name" />
     </div>
 
     <div class="form-group">
       <label for="inss">INSS <small>(ex: 78.05.20-101.02)</small></label>
-      <input id="inss" type="text" class="form-control" formControlName="inss">
+      <input id="inss" type="text" class="form-control" formControlName="inss" data-testid="inss" />
     </div>
 
     <div class="form-group">
       <label for="birthDate">Birth Date</label>
-      <input id="birthDate" type="text" class="form-control" formControlName="birthDate">
+      <input id="birthDate" type="text" class="form-control" formControlName="birthDate" data-testid="birthDate" />
     </div>
 
     <div>
-      <button type="button" class="btn btn-secondary" (click)="frm.reset()">Reset</button>
-      <button type="submit" class="btn btn-success">Submit</button>
+      <button type="button" class="btn btn-secondary" (click)="frm.reset()" data-testid="reset">Reset</button>
+      <button type="submit" class="btn btn-success" data-testid="submit">Submit</button>
     </div>
   </form>
 </div>
 
-
-<pre>JSON:
+<pre data-testid="json">
+JSON:
 {{ frm.value | json }}
 </pre>

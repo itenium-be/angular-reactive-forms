@@ -4,19 +4,17 @@ import { debounceTime, distinctUntilChanged, filter, map, Observable, Subscripti
 import validateInss from './validate-insz';
 import { AsyncPipe, JsonPipe } from '@angular/common';
 
-
 type Basic = {
   name: FormControl<string>;
   inss?: FormControl<string | null>;
   birthDate?: FormControl<string | null>;
 };
 
-
 @Component({
-    selector: 'app-basic',
-    templateUrl: './basic.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, ReactiveFormsModule, AsyncPipe, JsonPipe]
+  selector: 'app-basic',
+  templateUrl: './basic.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FormsModule, ReactiveFormsModule, AsyncPipe, JsonPipe],
 })
 export class BasicComponent implements OnInit, OnDestroy {
   search = new FormControl<string>('');
@@ -35,8 +33,6 @@ export class BasicComponent implements OnInit, OnDestroy {
       map(needle => `Searching for '${needle}' on ${format(new Date())}`),
     );
 
-
-
     this.frm = new FormGroup<Basic>({
       name: new FormControl('', { nonNullable: true }), // nonNullable for frm.reset()
       inss: new FormControl(''),
@@ -51,21 +47,23 @@ export class BasicComponent implements OnInit, OnDestroy {
     // State changes: markAsDirty({ onlySelf?: boolean }), markAsPristine(), markAllAsTouched(), ...
   }
 
-
   ngOnInit(): void {
-    this.sub = this.frm.get('inss')!.valueChanges.pipe(
-      map(inss => (inss ?? '').trim().replace(/-|\./g, '')),
-      filter(validateInss),
-    ).subscribe((inss: string) => {
-      const year = 1900 + parseInt(inss.substring(0, 2), 10);
-      const month = inss.substring(2, 4);
-      const day = inss.substring(4, 6);
-      const birthDate = `${year}-${month}-${day}`;
+    this.sub = this.frm
+      .get('inss')!
+      .valueChanges.pipe(
+        map(inss => (inss ?? '').trim().replace(/-|\./g, '')),
+        filter(validateInss),
+      )
+      .subscribe((inss: string) => {
+        const year = 1900 + parseInt(inss.substring(0, 2), 10);
+        const month = inss.substring(2, 4);
+        const day = inss.substring(4, 6);
+        const birthDate = `${year}-${month}-${day}`;
 
-      this.frm.get('birthDate')?.setValue(birthDate, { emitEvent: true });
-      // setValue vs patchValue(val, { onlySelf?: boolean; emitEvent?: boolean; })
-      // this.frm.updateValueAndValidity({ onlySelf?: boolean; emitEvent?: boolean; });
-    });
+        this.frm.get('birthDate')?.setValue(birthDate, { emitEvent: true });
+        // setValue vs patchValue(val, { onlySelf?: boolean; emitEvent?: boolean; })
+        // this.frm.updateValueAndValidity({ onlySelf?: boolean; emitEvent?: boolean; });
+      });
   }
 
   submit(): void {

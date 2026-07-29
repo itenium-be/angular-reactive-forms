@@ -5,7 +5,7 @@
     <div class="col-6">
       <h2>Complex Array</h2>
 
-      <button (click)="add()" class="btn btn-primary"><i class="fa fa-plus"></i> Buy more</button>
+      <button (click)="add()" class="btn btn-primary" data-testid="add"><i class="fa fa-plus"></i> Buy more</button>
 
       <table class="table table-striped" [formGroup]="frm">
         <thead>
@@ -17,9 +17,9 @@
         </thead>
         <tbody formArrayName="items">
           @for (control of frm.controls.items.controls; track control; let i = $index) {
-            <tr>
+            <tr [attr.data-testid]="'item-' + i">
               <td [formGroup]="control">
-                <select class="form-select" formControlName="color">
+                <select class="form-select" formControlName="color" [attr.data-testid]="'item-' + i + '-color'">
                   <option selected [value]="null" disabled>Select color</option>
                   @for (color of Colors; track color) {
                     <option [value]="color">{{ color }}</option>
@@ -27,10 +27,21 @@
                 </select>
               </td>
               <td [formGroup]="control">
-                <input type="number" class="form-control" formControlName="amount">
+                <input
+                  type="number"
+                  class="form-control"
+                  formControlName="amount"
+                  [attr.data-testid]="'item-' + i + '-amount'"
+                />
               </td>
-              <td style="vertical-align: middle;">
-                <button type="button" class="btn btn-link p-0" aria-label="Delete" (click)="deleteItem(i)">
+              <td style="vertical-align: middle">
+                <button
+                  type="button"
+                  class="btn btn-link p-0"
+                  aria-label="Delete"
+                  (click)="deleteItem(i)"
+                  [attr.data-testid]="'item-' + i + '-delete'"
+                >
                   <i class="fa fa-trash"></i>
                 </button>
               </td>
@@ -40,7 +51,8 @@
       </table>
     </div>
     <div class="col-6">
-      <pre>JSON:
+      <pre data-testid="json">
+JSON:
       {{ frm.value | json }}</pre>
     </div>
   </div>

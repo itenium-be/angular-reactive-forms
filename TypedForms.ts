@@ -1,16 +1,9 @@
-import { FormArray, FormControl, FormGroup } from "@angular/forms";
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
 
 /**
  * Built-in type that is not an object.
  */
-export type Primitive =
-  | null
-  | undefined
-  | string
-  | number
-  | boolean
-  | symbol
-  | bigint;
+export type Primitive = null | undefined | string | number | boolean | symbol | bigint;
 
 /**
  *  Built-in type that is not a collection.
@@ -21,11 +14,7 @@ export type BuiltIn = Date | Primitive | RegExp;
  * Makes properties of T optional.
  * If the property has an object type, makes it `Partial<TProp>`.
  */
-export type DeepPartial<T> = T extends BuiltIn
-    ? T
-    : T extends object
-        ? { [P in keyof T]?: DeepPartial<T[P]>; }
-        : T;
+export type DeepPartial<T> = T extends BuiltIn ? T : T extends object ? { [P in keyof T]?: DeepPartial<T[P]> } : T;
 
 /**
  * Unwraps the properties of a form to their underlying types.
@@ -59,14 +48,14 @@ export type DeepPartial<T> = T extends BuiltIn
 
  */
 export type FormValue<T> = {
-    [K in keyof T]: T[K] extends FormControl<infer value>
-        ? value
-        : T[K] extends FormGroup
-            ? FormGroupValue<T[K]>
-            : T[K] extends FormArray
-                ? FormArrayValue<T[K]>
-                : T[K]
-}
+  [K in keyof T]: T[K] extends FormControl<infer value>
+    ? value
+    : T[K] extends FormGroup
+      ? FormGroupValue<T[K]>
+      : T[K] extends FormArray
+        ? FormArrayValue<T[K]>
+        : T[K];
+};
 
 /**
  * Unwraps the properties of a form to their underlying types and makes properties optional.
@@ -81,7 +70,7 @@ export type FormValue<T> = {
  * frm.patchValue(update)
  * ```
  */
-export type PartialFormValue<T> = DeepPartial<FormValue<T>>
+export type PartialFormValue<T> = DeepPartial<FormValue<T>>;
 
 /**
  * Type of the underlying value of a FormGroup.
@@ -94,9 +83,7 @@ export type PartialFormValue<T> = DeepPartial<FormValue<T>>
  * FormValue<MyForm>;
  * ```
  */
-export type FormGroupValue<T> = T extends FormGroup<infer U>
-    ? FormValue<U>
-    : T
+export type FormGroupValue<T> = T extends FormGroup<infer U> ? FormValue<U> : T;
 
 /**
  * Type of the underlying value of a FormArray.
@@ -109,6 +96,4 @@ export type FormGroupValue<T> = T extends FormGroup<infer U>
  * Array<FormValue<MyForm>>
  * ```
  */
-export type FormArrayValue<T> = T extends FormArray<infer U>
-    ? Array<FormGroupValue<U>>
-    : T
+export type FormArrayValue<T> = T extends FormArray<infer U> ? Array<FormGroupValue<U>> : T;

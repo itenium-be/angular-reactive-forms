@@ -21,8 +21,11 @@ function HttpLoaderFactory(http: HttpClient) {
 }
 
 bootstrapApplication(AppComponent, {
-    providers: [
-      importProvidersFrom(BrowserModule, AppRoutingModule, TranslateModule.forRoot({
+  providers: [
+    importProvidersFrom(
+      BrowserModule,
+      AppRoutingModule,
+      TranslateModule.forRoot({
         loader: {
           provide: TranslateLoader,
           useFactory: HttpLoaderFactory,
@@ -32,11 +35,11 @@ bootstrapApplication(AppComponent, {
       // Template-Driven Forms
       FormsModule,
       // Reactive Forms
-      ReactiveFormsModule),
-      PersonService,
-      StockService,
-      LanguageService,
-      provideHttpClient(withXhr(), withInterceptorsFromDi())
-    ]
-})
-  .catch(err => console.error(err));
+      ReactiveFormsModule,
+    ),
+    PersonService,
+    StockService,
+    LanguageService,
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
+  ],
+}).catch(err => console.error(err));

@@ -3,24 +3,24 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
 import { Language } from './LanguageService';
 
 @Component({
-    selector: 'app-language-select',
-    template: `
+  selector: 'app-language-select',
+  template: `
     <select class="form-select" [(ngModel)]="value">
       <option value="">Language</option>
       @for (lang of Languages; track lang) {
         <option [value]="lang">{{ lang }}</option>
       }
     </select>
-    `,
-    providers: [
-        {
-            provide: NG_VALUE_ACCESSOR,
-            useExisting: forwardRef(() => LanguageSelectComponent),
-            multi: true,
-        },
-    ],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule]
+  `,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => LanguageSelectComponent),
+      multi: true,
+    },
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FormsModule],
 })
 export class LanguageSelectComponent implements ControlValueAccessor {
   Languages = Object.values(Language);

@@ -8,12 +8,11 @@ type Hero = {
   power: string;
 };
 
-
 @Component({
-    selector: 'app-template',
-    templateUrl: './template.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, JsonPipe]
+  selector: 'app-template',
+  templateUrl: './template.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FormsModule, JsonPipe],
 })
 export class TemplateComponent {
   model: Hero = { name: '', alterEgo: '', power: '' };

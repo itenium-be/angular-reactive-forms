@@ -4,16 +4,16 @@ import { NavbarComponent } from './home/navbar.component';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
-    selector: 'app-root',
-    template: `
+  selector: 'app-root',
+  template: `
     <app-navbar></app-navbar>
 
     <div class="container">
       <router-outlet></router-outlet>
     </div>
   `,
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NavbarComponent, RouterOutlet]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NavbarComponent, RouterOutlet],
 })
 export class AppComponent {
   constructor(translate: TranslateService) {

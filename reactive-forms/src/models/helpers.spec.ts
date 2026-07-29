@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { FormBuilder } from "@angular/forms";
-import { getFormValidationErrors } from "./helpers";
+import { FormBuilder } from '@angular/forms';
+import { getFormValidationErrors } from './helpers';
 
 const fb = new FormBuilder();
 
@@ -16,28 +16,28 @@ describe('getFormValidationErrors', () => {
     const frm = fb.group({ fld: 'value' });
     frm.setErrors({ required: true });
     const result = getFormValidationErrors(frm);
-    expect(result).toEqual([{ prop: '', errors: {required: true} }]);
+    expect(result).toEqual([{ prop: '', errors: { required: true } }]);
   });
 
   it('recognizes FormControl errors', () => {
     const frm = fb.group({ fld: 'value' });
     frm.get('fld')!.setErrors({ required: true });
     const result = getFormValidationErrors(frm);
-    expect(result).toEqual([{ prop: 'fld', errors: {required: true} }]);
+    expect(result).toEqual([{ prop: 'fld', errors: { required: true } }]);
   });
 
   it('recognizes child FormGroup errors', () => {
     const frm = fb.group({ grp: fb.group({ fld: 'value' }) });
     frm.get('grp')!.setErrors({ required: true });
     const result = getFormValidationErrors(frm);
-    expect(result).toEqual([{ prop: 'grp', errors: {required: true} }]);
+    expect(result).toEqual([{ prop: 'grp', errors: { required: true } }]);
   });
 
   it('recognizes child FormGroup.FormControl errors', () => {
-    const frm = fb.group({ grp: fb.group({fld: 'value'})});
+    const frm = fb.group({ grp: fb.group({ fld: 'value' }) });
     frm.get('grp')!.get('fld')!.setErrors({ required: true });
     const result = getFormValidationErrors(frm);
-    expect(result).toEqual([{ prop: 'grp.fld', errors: {required: true} }]);
+    expect(result).toEqual([{ prop: 'grp.fld', errors: { required: true } }]);
   });
 
   it('recognizes child FormArray errors', () => {

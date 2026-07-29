@@ -6,10 +6,10 @@ import { RouterLink } from '@angular/router';
 import { LanguageSelectComponent } from '../5-ControlValueAccessor/LanguageSelect';
 
 @Component({
-    selector: 'app-navbar',
-    templateUrl: './navbar.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterLink, FormsModule, ReactiveFormsModule, LanguageSelectComponent, TranslateModule]
+  selector: 'app-navbar',
+  templateUrl: './navbar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [RouterLink, FormsModule, ReactiveFormsModule, LanguageSelectComponent, TranslateModule],
 })
 export class NavbarComponent {
   langFrm = new FormGroup({

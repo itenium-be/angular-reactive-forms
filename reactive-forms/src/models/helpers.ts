@@ -1,19 +1,15 @@
-import { FormArray, FormGroup, ValidationErrors } from "@angular/forms";
-
+import { FormArray, FormGroup, ValidationErrors } from '@angular/forms';
 
 export type ValidationResult = {
   prop: string;
   errors: ValidationErrors;
-}
-
+};
 
 function appendPath(path: string, prop: string): string {
-  if (!path)
-    return prop;
+  if (!path) return prop;
 
   return `${path}.${prop}`;
 }
-
 
 export function getFormValidationErrors(form: FormGroup | FormArray, path = ''): ValidationResult[] {
   const result: ValidationResult[] = [];
@@ -31,7 +27,7 @@ export function getFormValidationErrors(form: FormGroup | FormArray, path = ''):
 
     if (form.get(prop) instanceof FormGroup) {
       const subErrors = getFormValidationErrors(form.get(prop) as FormGroup, appendPath(path, prop));
-      result.push(...subErrors)
+      result.push(...subErrors);
     }
 
     if (form.get(prop) instanceof FormArray) {

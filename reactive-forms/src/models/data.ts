@@ -1,12 +1,6 @@
-export const Countries = [
-  'Belgium',
-  'Netherlands',
-  'Germany',
-  'France',
-] as const;
+export const Countries = ['Belgium', 'Netherlands', 'Germany', 'France'] as const;
 
-
-export type CountryType = typeof Countries[number] | ''
+export type CountryType = (typeof Countries)[number] | '';
 
 // export enum Countries {
 //   Belgium,
@@ -14,7 +8,6 @@ export type CountryType = typeof Countries[number] | ''
 //   Germany,
 //   France,
 // }
-
 
 // export const CountryCities = {
 //   Belgium: ['Brussel', 'Antwerpen', 'Gent', 'Mechelen', 'Brugge'],
