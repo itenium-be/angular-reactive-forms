@@ -1,7 +1,7 @@
 Angular: Reactive Forms
 =======================
 
-Node: **v24.15+**
+Node: **v24.18+**
 
 ```ps1
 cd reactive-forms
