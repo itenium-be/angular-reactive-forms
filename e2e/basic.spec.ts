@@ -4,16 +4,17 @@ import { collectErrors, collectLogs, expectFormValue, logOf, t, VALID_INSS, VALI
 const DEBOUNCE_MS = 800;
 const SETTLED_MS = DEBOUNCE_MS + 700;
 
+type Emission = { text: string; at: number };
+
 declare global {
   interface Window {
-    searchEmissions: string[];
+    searchEmissions: Emission[];
   }
 }
 
 /**
- * The search result element renders one line per emission, timestamp included,
- * so counting mutations is the only way to tell "debounced to one emission"
- * apart from "emitted three times".
+ * Records every render of the search result, timestamped on the page's own
+ * clock so the delay can be compared against keystrokes taken with `now()`.
  */
 async function watchSearchResult(page: Page): Promise<void> {
   await page.evaluate(() => {
@@ -21,12 +22,16 @@ async function watchSearchResult(page: Page): Promise<void> {
     window.searchEmissions = [];
     new MutationObserver(() => {
       const text = el.textContent!.trim();
-      if (text && text !== window.searchEmissions.at(-1)) window.searchEmissions.push(text);
+      if (text && text !== window.searchEmissions.at(-1)?.text) {
+        window.searchEmissions.push({ text, at: performance.now() });
+      }
     }).observe(el, { childList: true, characterData: true, subtree: true });
   });
 }
 
-const searchEmissions = (page: Page): Promise<string[]> => page.evaluate(() => window.searchEmissions);
+const searchEmissions = (page: Page): Promise<Emission[]> => page.evaluate(() => window.searchEmissions);
+
+const now = (page: Page): Promise<number> => page.evaluate(() => performance.now());
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/basic');
@@ -41,12 +46,17 @@ test.describe('search FormControl', () => {
   test('debounces a burst of keystrokes into a single search', async ({ page }) => {
     await watchSearchResult(page);
 
-    await t(page, 'search').pressSequentially('ang');
+    // Slow enough that each keystroke gets its own change detection pass -
+    // typed at full speed Angular coalesces all three into a single render,
+    // which would look debounced even without the debounce.
+    await t(page, 'search').pressSequentially('ang', { delay: 150 });
+    const typedAt = await now(page);
     await page.waitForTimeout(SETTLED_MS);
 
     const emissions = await searchEmissions(page);
     expect(emissions).toHaveLength(1);
-    expect(emissions[0]).toMatch(/^Searching for 'ang' on \d{1,2}:\d{1,2}:\d{1,2}\.\d+$/);
+    expect(emissions[0].text).toMatch(/^Searching for 'ang' on \d{1,2}:\d{1,2}:\d{1,2}\.\d+$/);
+    expect(emissions[0].at - typedAt).toBeGreaterThan(DEBOUNCE_MS * 0.8);
   });
 
   test('trims and lowercases the needle', async ({ page }) => {
@@ -78,7 +88,7 @@ test.describe('search FormControl', () => {
 
     const emissions = await searchEmissions(page);
     expect(emissions).toHaveLength(2);
-    expect(emissions[1]).toContain("Searching for 'rxjs'");
+    expect(emissions[1].text).toContain("Searching for 'rxjs'");
   });
 });
 
