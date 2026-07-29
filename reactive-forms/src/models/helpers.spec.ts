@@ -8,7 +8,7 @@ describe('getFormValidationErrors', () => {
     const frm = fb.group({ fld: 'value' });
     const result = getFormValidationErrors(frm);
     expect(result.length).toBe(0);
-    expect(frm.valid).toBeTrue();
+    expect(frm.valid).toBe(true);
   });
 
   it('recognizes FormGroup errors', () => {
