@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { AppComponent } from './app.component';
 
 class TranslateServiceStub {
-  get(key: any): any {
+  get(key: string): Observable<string> {
     return of(key);
   }
 

@@ -26,15 +26,15 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
 
     <div class="col-6">
       <div class="form-group">
-        <label>Name</label>
-        <input type="text" class="form-control" formControlName="name" data-testid="name">
+        <label for="name">Name</label>
+        <input id="name" type="text" class="form-control" formControlName="name" data-testid="name">
       </div>
     </div>
 
     <div class="col-6">
       <div class="form-group">
-        <label>Country</label>
-        <select class="form-select" formControlName="country">
+        <label for="country">Country</label>
+        <select id="country" class="form-select" formControlName="country">
           <option selected value="">Select country</option>
           @for (country of Countries; track country) {
             <option [value]="country">{{ country }}</option>
@@ -46,14 +46,14 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
 
     <div class="col-6">
       <div class="form-group">
-        <label>INSS <small>(ex: 78.05.20-101.02)</small></label>
-        <input type="text" class="form-control" formControlName="inss" data-testid="inss">
+        <label for="inss">INSS <small>(ex: 78.05.20-101.02)</small></label>
+        <input id="inss" type="text" class="form-control" formControlName="inss" data-testid="inss">
       </div>
     </div>
     <div class="col-6">
       <div class="form-group">
-        <label>Birth Date</label>
-        <input type="text" class="form-control" formControlName="birthDate" data-testid="birthDate">
+        <label for="birthDate">Birth Date</label>
+        <input id="birthDate" type="text" class="form-control" formControlName="birthDate" data-testid="birthDate">
       </div>
     </div>
 
@@ -64,14 +64,14 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
       <div class="row">
         <div class="col-6">
           <div class="form-group">
-            <label>Street</label>
-            <input type="text" class="form-control" formControlName="street">
+            <label for="street">Street</label>
+            <input id="street" type="text" class="form-control" formControlName="street">
           </div>
         </div>
         <div class="col-6">
           <div class="form-group">
-            <label>City</label>
-            <input type="text" class="form-control" formControlName="city">
+            <label for="city">City</label>
+            <input id="city" type="text" class="form-control" formControlName="city">
           </div>
         </div>
       </div>
@@ -80,33 +80,33 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
     <div class="col-12" formGroupName="business">
       <h2>Business</h2>
       <div class="form-check">
-        <input class="form-check-input" type="checkbox" formControlName="active">
-        <label class="form-check-label">Business user</label>
+        <input id="business-active" class="form-check-input" type="checkbox" formControlName="active">
+        <label class="form-check-label" for="business-active">Business user</label>
       </div>
 
       @if (frm.get('business.active')?.value !== false) {
         <div class="row">
           <div class="col-6">
             <div class="form-group">
-              <label>Company Name</label>
-              <input type="text" class="form-control" formControlName="name">
+              <label for="business-name">Company Name</label>
+              <input id="business-name" type="text" class="form-control" formControlName="name">
             </div>
           </div>
           <div class="col-6">
             <div class="form-group">
-              <label>TAX</label>
-              <input type="text" class="form-control" formControlName="tax">
+              <label for="tax">TAX</label>
+              <input id="tax" type="text" class="form-control" formControlName="tax">
             </div>
           </div>
           <div class="col-12">
             <h3>Correspondence</h3>
             <div class="form-check">
-              <input class="form-check-input" value="Email" type="radio" formControlName="correspondence">
-              <label class="form-check-label">Email</label>
+              <input id="correspondence-email" class="form-check-input" value="Email" type="radio" formControlName="correspondence">
+              <label class="form-check-label" for="correspondence-email">Email</label>
             </div>
             <div class="form-check">
-              <input class="form-check-input" value="Post" type="radio" formControlName="correspondence">
-              <label class="form-check-label">Post</label>
+              <input id="correspondence-post" class="form-check-input" value="Post" type="radio" formControlName="correspondence">
+              <label class="form-check-label" for="correspondence-post">Post</label>
             </div>
           </div>
         </div>
@@ -117,8 +117,8 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
     <div class="col-12">
       <hr>
         <div class="form-check">
-          <input class="form-check-input" type="checkbox" formControlName="eula" data-testid="eula">
-          <label class="form-check-label">Accept EULA</label>
+          <input id="eula" class="form-check-input" type="checkbox" formControlName="eula" data-testid="eula">
+          <label class="form-check-label" for="eula">Accept EULA</label>
         </div>
       </div>
 

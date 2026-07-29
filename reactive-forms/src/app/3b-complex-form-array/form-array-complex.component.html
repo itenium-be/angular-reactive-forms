@@ -30,7 +30,9 @@
                 <input type="number" class="form-control" formControlName="amount">
               </td>
               <td style="vertical-align: middle;">
-                <i class="fa fa-trash" (click)="deleteItem(i)"></i>
+                <button type="button" class="btn btn-link p-0" aria-label="Delete" (click)="deleteItem(i)">
+                  <i class="fa fa-trash"></i>
+                </button>
               </td>
             </tr>
           }

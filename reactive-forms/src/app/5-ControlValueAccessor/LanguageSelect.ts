@@ -25,8 +25,8 @@ import { Language } from './LanguageService';
 export class LanguageSelectComponent implements ControlValueAccessor {
   Languages = Object.values(Language);
 
-  onChange: any = () => {};
-  onTouch: any = () => {};
+  onChange: (value: string) => void = () => {};
+  onTouch: () => void = () => {};
   val = '';
 
   // Working with <custom-component formGroupName="xxx">
@@ -36,23 +36,23 @@ export class LanguageSelectComponent implements ControlValueAccessor {
   get value() {
     return this.val;
   }
-  set value(val: any) {
+  set value(val: string) {
     if (val !== undefined && this.val !== val) {
       this.val = val;
       this.onChange(val);
-      this.onTouch(val);
+      this.onTouch();
     }
   }
 
-  writeValue(value: any): void {
+  writeValue(value: string): void {
     this.value = value;
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouch = fn;
   }
 }

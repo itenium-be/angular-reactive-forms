@@ -31,7 +31,7 @@ export class BasicComponent implements OnInit, OnDestroy {
     this.search$ = this.search.valueChanges.pipe(
       map(needle => (needle ?? '').trim().toLowerCase()),
       debounceTime(800),
-      distinctUntilChanged((prev: any, cur: any) => prev === cur),
+      distinctUntilChanged((prev, cur) => prev === cur),
       map(needle => `Searching for '${needle}' on ${format(new Date())}`),
     );
 
