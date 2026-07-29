@@ -6,5 +6,5 @@ bun.lock
 test-results
 playwright-report
 *.pptx
-reactive-forms/src/assets/i18n
-reactive-forms/src/app/6-ideal
+*/src/assets/i18n
+*/src/app/6-ideal

@@ -11,9 +11,12 @@ bun install
 bun run e2e:install
 bun run e2e
 bun run e2e -- --project=reactive-forms
+bun run e2e -- --project=signal-forms
 ```
 
 ## Reactive Forms
+
+Serves on http://localhost:4200
 
 ```ps1
 cd reactive-forms
@@ -24,8 +27,10 @@ bun run test
 
 ## Signal Forms
 
+Serves on http://localhost:4201
+
 ```ps1
-cd signals-forms
+cd signal-forms
 bun install
 bun run start
 bun run test

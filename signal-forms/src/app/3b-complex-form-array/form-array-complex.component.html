@@ -1,0 +1,59 @@
+<h1>3-FormArray</h1>
+
+<form>
+  <div class="row">
+    <div class="col-6">
+      <h2>Complex Array</h2>
+
+      <button (click)="add()" class="btn btn-primary" data-testid="add"><i class="fa fa-plus"></i> Buy more</button>
+
+      <table class="table table-striped" [formGroup]="frm">
+        <thead>
+          <tr>
+            <th>Color</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody formArrayName="items">
+          @for (control of frm.controls.items.controls; track control; let i = $index) {
+            <tr [attr.data-testid]="'item-' + i">
+              <td [formGroup]="control">
+                <select class="form-select" formControlName="color" [attr.data-testid]="'item-' + i + '-color'">
+                  <option selected [value]="null" disabled>Select color</option>
+                  @for (color of Colors; track color) {
+                    <option [value]="color">{{ color }}</option>
+                  }
+                </select>
+              </td>
+              <td [formGroup]="control">
+                <input
+                  type="number"
+                  class="form-control"
+                  formControlName="amount"
+                  [attr.data-testid]="'item-' + i + '-amount'"
+                />
+              </td>
+              <td style="vertical-align: middle">
+                <button
+                  type="button"
+                  class="btn btn-link p-0"
+                  aria-label="Delete"
+                  (click)="deleteItem(i)"
+                  [attr.data-testid]="'item-' + i + '-delete'"
+                >
+                  <i class="fa fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="col-6">
+      <pre data-testid="json">
+JSON:
+      {{ frm.value | json }}</pre>
+    </div>
+  </div>
+</form>

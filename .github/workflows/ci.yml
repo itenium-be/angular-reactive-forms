@@ -34,6 +34,10 @@ jobs:
         working-directory: reactive-forms
         run: bun install
 
+      - name: Install signal-forms dependencies
+        working-directory: signal-forms
+        run: bun install
+
       - name: Check formatting
         run: bun run format:check
 
@@ -41,8 +45,12 @@ jobs:
         run: bun run lint
 
   unit:
-    name: Unit tests
+    name: Unit tests (${{ matrix.app }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [reactive-forms, signal-forms]
     steps:
       - uses: actions/checkout@v5
 
@@ -54,12 +62,12 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Install reactive-forms dependencies
-        working-directory: reactive-forms
+      - name: Install ${{ matrix.app }} dependencies
+        working-directory: ${{ matrix.app }}
         run: bun install
 
       - name: Test
-        working-directory: reactive-forms
+        working-directory: ${{ matrix.app }}
         run: node node_modules/@angular/cli/bin/ng.js test --watch=false
 
   e2e:
@@ -81,6 +89,10 @@ jobs:
 
       - name: Install reactive-forms dependencies
         working-directory: reactive-forms
+        run: bun install
+
+      - name: Install signal-forms dependencies
+        working-directory: signal-forms
         run: bun install
 
       - name: Install Playwright browser

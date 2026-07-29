@@ -3,14 +3,18 @@
   "version": "1.0.0",
   "description": "Angular: Reactive and Signal Forms",
   "scripts": {
-    "start": "echo 'Do a `cd reactive-forms` first!' && exit 1",
-    "test": "echo 'Do a `cd reactive-forms` first!' && exit 1",
+    "start": "echo 'Do a `cd reactive-forms` or `cd signal-forms` first!' && exit 1",
+    "test": "echo 'Do a `cd reactive-forms` or `cd signal-forms` first!' && exit 1",
     "e2e": "node node_modules/@playwright/test/cli.js test",
     "e2e:install": "node node_modules/@playwright/test/cli.js install chromium",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "cd reactive-forms && node node_modules/@angular/cli/bin/ng.js lint",
-    "test:unit": "cd reactive-forms && node node_modules/@angular/cli/bin/ng.js test --watch=false",
+    "lint": "bun run lint:reactive && bun run lint:signal",
+    "lint:reactive": "cd reactive-forms && node node_modules/@angular/cli/bin/ng.js lint",
+    "lint:signal": "cd signal-forms && node node_modules/@angular/cli/bin/ng.js lint",
+    "test:unit": "bun run test:unit:reactive && bun run test:unit:signal",
+    "test:unit:reactive": "cd reactive-forms && node node_modules/@angular/cli/bin/ng.js test --watch=false",
+    "test:unit:signal": "cd signal-forms && node node_modules/@angular/cli/bin/ng.js test --watch=false",
     "prepare": "husky"
   },
   "repository": {

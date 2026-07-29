@@ -1,0 +1,34 @@
+<h1>3-FormArray</h1>
+
+<form>
+  <div class="row">
+    <h2>Easy Array</h2>
+    <div class="col-6" [formGroup]="frm">
+      ID: <input type="number" class="form-control" formControlName="socksId" data-testid="socksId" />
+
+      <div formArrayName="colors">
+        Colors:
+        @for (control of frm.controls.colors.controls; track control; let i = $index) {
+          <span>
+            <select
+              class="form-select"
+              [formControlName]="i"
+              style="margin-bottom: 6px"
+              [attr.data-testid]="'color-' + i"
+            >
+              <option selected value="">Select color</option>
+              @for (color of Colors; track color) {
+                <option [value]="color">{{ color }}</option>
+              }
+            </select>
+          </span>
+        }
+      </div>
+    </div>
+    <div class="col-6">
+      <pre data-testid="json">
+JSON:
+      {{ frm.value | json }}</pre>
+    </div>
+  </div>
+</form>
