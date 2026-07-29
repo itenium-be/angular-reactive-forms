@@ -1,10 +1,13 @@
 <h1>1-Basic</h1>
 
-<div class="col" style="margin-bottom: 50px">
+<div class="col-6" style="margin-bottom: 50px">
   <h2>FormControl</h2>
-  <label for="search">Search:</label>
-  <input id="search" type="text" [formControl]="search">
-  {{ search$ | async }}
+  <label for="search" class="form-label">Search:</label>
+  <div class="input-group">
+    <span class="input-group-text"><i class="fas fa-search"></i></span>
+    <input id="search" type="text" class="form-control" placeholder="Type to search..." [formControl]="search">
+  </div>
+  <div class="form-text">{{ search$ | async }}</div>
 </div>
 
 
