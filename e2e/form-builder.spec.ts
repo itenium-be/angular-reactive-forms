@@ -8,6 +8,15 @@ const VALID_INSS = '78.05.20-101.02'; // checksum-valid; derives birthDate 1978-
 
 const t = (page: Page, id: string) => page.getByTestId(id);
 
+// Angular reports NG0100/NG0956 to the console without failing the render, so
+// a purely DOM-level assertion would stay green while the page misbehaves.
+const collectErrors = (page: Page): string[] => {
+  const errors: string[] = [];
+  page.on('console', msg => msg.type() === 'error' && errors.push(msg.text()));
+  page.on('pageerror', err => errors.push(err.message));
+  return errors;
+};
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/form-builder');
   await expect(page.getByRole('heading', { name: '2-FormBuilder' })).toBeVisible();
@@ -35,4 +44,13 @@ test('invalid INSS keeps the form invalid and surfaces the error alert', async (
 
   await expect(t(page, 'invalid-alert')).toBeVisible();
   await expect(t(page, 'submit')).toBeDisabled();
+});
+
+test('rendering the error alert logs nothing to the console', async ({ page }) => {
+  const errors = collectErrors(page);
+
+  await t(page, 'eula').check();
+
+  await expect(t(page, 'invalid-alert')).toBeVisible();
+  expect(errors).toEqual([]);
 });

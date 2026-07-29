@@ -14,7 +14,7 @@ ATTN: Do the exercises in the 4-FormTesting component, not in this one!
           The form is in status '{{ frm.status }}' and cannot be submitted.
           <!-- Statusses: 'VALID' | 'INVALID' | 'PENDING' | 'DISABLED' -->
           <ul>
-            @for (err of getFormValidationErrors(); track err) {
+            @for (err of getFormValidationErrors(); track err.prop) {
               <li>
                 <b>{{ err.prop }}</b>: {{ err.errors | json }}
               </li>

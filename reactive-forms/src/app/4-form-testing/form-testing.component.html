@@ -9,7 +9,7 @@
         <div class="alert alert-danger">
           The form is in status '{{ frm.status }}' and cannot be submitted.
           <ul>
-            @for (err of getFormValidationErrors(); track err) {
+            @for (err of getFormValidationErrors(); track err.prop) {
               <li>
                 <b>{{ err.prop }}</b>: {{ err.errors | json }}
               </li>
