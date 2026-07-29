@@ -1,7 +1,6 @@
 ~*.pptx
 node_modules
 package-lock.json
-bun.lock
 bun.lockb
 test-results
 playwright-report
