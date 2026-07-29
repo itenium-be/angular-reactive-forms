@@ -8,7 +8,16 @@ cd reactive-forms
 bun install
 bun run start
 bun run test
+```
+
+The Playwright suite lives in `e2e/` at the repo root and runs against every
+app folder present (`reactive-forms`, `signal-forms`):
+
+```ps1
+bun install
+bunx playwright install chromium
 bun run e2e
+bun run e2e -- --project=reactive-forms
 ```
 
 ## New Features

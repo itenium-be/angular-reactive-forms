@@ -6,8 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "e2e": "playwright test"
+    "test": "ng test"
   },
   "private": true,
   "dependencies": {
@@ -30,7 +29,6 @@
     "@angular-devkit/build-angular": "^22.0.3",
     "@angular/cli": "~22.0.3",
     "@angular/compiler-cli": "^22.0.2",
-    "@playwright/test": "^1.61.0",
     "@types/jasmine": "~4.0.0",
     "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "~4.3.0",

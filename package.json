@@ -1,15 +1,20 @@
 {
-  "name": "reactive-forms",
+  "name": "angular-forms",
   "version": "1.0.0",
   "description": "Angular: Reactive Forms",
   "scripts": {
     "start": "echo 'Do a `cd reactive-forms` first!' && exit 1",
-    "test": "echo 'Do a `cd reactive-forms` first!' && exit 1"
+    "test": "echo 'Do a `cd reactive-forms` first!' && exit 1",
+    "e2e": "playwright test"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/itenium-be/angular-reactive-forms.git"
   },
   "author": "itenium",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.61.0",
+    "@types/node": "^22.10.2"
+  }
 }
